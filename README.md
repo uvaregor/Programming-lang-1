@@ -60,7 +60,4 @@ MCP использует JSON-RPC 2.0 с методами `initialize`, `tools/l
 - `mcp_server.py` — MCP JSON-RPC HTTP сервер с инструментами `list_markdown`, `read_markdown`, `create_markdown`.
 - `index.html` — одностраничный интерфейс без библиотек.
 
-## Демонстрация
-
-Видео и GIF демонстрации в эту версию пока не добавлены.
 
