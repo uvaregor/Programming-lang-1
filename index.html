@@ -1,0 +1,10 @@
+﻿<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI + MCP Chat</title>
+<style>body{font:16px system-ui;max-width:760px;margin:3rem auto;padding:0 1rem;background:#f5f7fb;color:#172033}h1{font-size:1.6rem}#log{height:65vh;overflow:auto;background:white;border:1px solid #dce2ed;border-radius:12px;padding:1rem}.msg{padding:.7rem 1rem;margin:.5rem 0;border-radius:12px;white-space:pre-wrap}.user{background:#dcecff;margin-left:12%}.ai{background:#edf0f5;margin-right:12%}form{display:flex;gap:.5rem;margin-top:.7rem}input{flex:1;padding:.8rem;border:1px solid #ccd3df;border-radius:8px}button{padding:.8rem 1rem;border:0;border-radius:8px;background:#315eea;color:white;cursor:pointer}</style>
+<h1>AI чат с MCP</h1><div id="log" aria-live="polite"></div><form><input id="text" autocomplete="off" placeholder="Напишите сообщение…"><button>Отправить</button></form>
+<script>
+const log=document.querySelector('#log'), input=document.querySelector('#text'), ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws`);
+function add(text,kind){const el=document.createElement('div');el.className='msg '+kind;el.textContent=text;log.append(el);log.scrollTop=log.scrollHeight}
+ws.onmessage=e=>add(e.data,'ai');ws.onclose=()=>add('Соединение закрыто','ai');
+document.querySelector('form').onsubmit=e=>{e.preventDefault();const text=input.value.trim();if(text&&ws.readyState===1){add(text,'user');ws.send(text);input.value=''}};
+</script></html>
